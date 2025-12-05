@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            margin: 20px 0;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        button {
+            padding: 15px 40px;
+            margin: 10px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: scale(1.05);
+        }
+
+        .btn-secondary {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #c0392b;
+            transform: scale(1.05);
+        }
+
+        .btn-large {
+            padding: 20px 60px;
+            font-size: 24px;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .message {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #333;
+            margin: 20px 0;
+        }
+
+        .author {
+            font-style: italic;
+            color: #667eea;
+            margin-top: 10px;
+        }
+
+        .error {
+            color: #e74c3c;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .birthday-message {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 30px;
+            border-radius: 15px;
+            color: white;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Pantalla de verificación de edad -->
+        <div id="ageScreen">
+            <h2>Introduce tu edad</h2>
+            <input type="number" id="ageInput" placeholder="Edad" min="1" max="100">
+            <div id="errorMsg" class="error hidden">Pista (2)</div>
+            <button class="btn-primary" onclick="checkAge()">INGRESAR</button>
+        </div>
+
+        <!-- Pantalla de créditos -->
+        <div id="creditsScreen" class="hidden">
+            <h2>HECHO POR ESTEBAN (PAIKO PAIKO)</h2>
+            <p class="message">¿Estás de acuerdo con ver los mensajes a continuación?</p>
+            <button class="btn-primary" onclick="showConfirm()">SÍ</button>
+            <button class="btn-secondary" onclick="showReally()">NO</button>
+        </div>
+
+        <!-- Pantalla de confirmación -->
+        <div id="reallyScreen" class="hidden">
+            <h2>¿Enserio?</h2>
+            <button class="btn-primary btn-large" onclick="showMessages()">SÍ</button>
+        </div>
+
+        <!-- Pantalla de mensajes -->
+        <div id="messagesScreen" class="hidden">
+            <div class="birthday-message">
+                <h2>🎉 Feliz cumpleaños tía Rossi 🎂</h2>
+                <p class="message">Que cumplas muchos años más y que Dios te bendiga</p>
+                <p class="author">ATT: Esteban</p>
+            </div>
+
+            <div class="birthday-message">
+                <h2>🎈 Feliz cumple tía Rossi 🎊</h2>
+                <p class="message">Que cumplas mucho más</p>
+                <p class="author">ATT: Ximena</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function checkAge() {
+            const age = document.getElementById('ageInput').value;
+            const errorMsg = document.getElementById('errorMsg');
+            
+            if (age === '20') {
+                document.getElementById('ageScreen').classList.add('hidden');
+                document.getElementById('creditsScreen').classList.remove('hidden');
+                errorMsg.classList.add('hidden');
+            } else {
+                errorMsg.classList.remove('hidden');
+            }
+        }
+
+        function showConfirm() {
+            document.getElementById('creditsScreen').classList.add('hidden');
+            document.getElementById('messagesScreen').classList.remove('hidden');
+        }
+
+        function showReally() {
+            document.getElementById('creditsScreen').classList.add('hidden');
+            document.getElementById('reallyScreen').classList.remove('hidden');
+        }
+
+        function showMessages() {
+            document.getElementById('reallyScreen').classList.add('hidden');
+            document.getElementById('messagesScreen').classList.remove('hidden');
+        }
+
+        // Permitir presionar Enter en el campo de edad
+        document.getElementById('ageInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkAge();
+            }
+        });
+    </script>
+</body>
+</html>
